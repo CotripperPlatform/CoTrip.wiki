@@ -50,7 +50,3 @@ For example:
   font-size: 1rem;
 }
 ```
-
-```
-
-```
