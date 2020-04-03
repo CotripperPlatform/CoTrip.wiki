@@ -4,7 +4,7 @@ For the authentication system, we utilize the [Django-Rest-Knox](https://james13
 
 ## Backend Implementation
 
-#### Installation & Setup
+### Installation & Setup
 
 Knox must be installed as an additional dependency and included as an installed app in the `api/settings.py` file as "knox". It is also specified as a REST_FRAMEWORK object as such:
 
@@ -15,7 +15,7 @@ REST_FRAMEWORK = {
 ```
 Knox tokens' expiration can be configured, but as of now, we utilize the default configuration (10 hours).
 
-#### URLs
+### URLs
 
 Knox views are imported in the `accounts/urls.py` file. We follow the knox url pattern suggestions with 'auth' as the primary resource for any JWT related requests. The following patterns have thus far been included:
 
@@ -29,5 +29,5 @@ Knox views are imported in the `accounts/urls.py` file. We follow the knox url p
 
 Note that the primary resource **must** include `'knox.urls'` to register it as the authentication path. Knox also includes a default view that has built in logout functionality. This `LogoutView` only accepts a POST request with an empty body, effectively removing the web token.
 
-#### Views
+### Views
 
