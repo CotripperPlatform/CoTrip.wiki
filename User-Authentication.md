@@ -1,6 +1,6 @@
 ## Authentication System
 
-For the authentication system, we utilize the [Django-Rest-Knox](https://james1345.github.io/django-rest-knox/) library which works in tandem with the Django Rest Framework (DRF) library. Knox tokens allow a single user to be logged in on multiple devices, as it issues JWTs on a per client basis, whereas DRF tokens allow only a single token per user. Additionally, Knox tokens are stored in the database in an encrypted format, mitigating vulnerability issues that DRF tokens present.
+For the authentication system, we utilize the [Django-Rest-Knox](https://james1345.github.io/django-rest-knox/) library which works in tandem with the Django Rest Framework (DRF) library. Knox tokens allow a single user to be logged in on multiple devices, as it issues JWTs on a per client basis, whereas DRF tokens allow only a single token per user. Additionally, Knox tokens are stored in the database in an encrypted format, mitigating vulnerability issues that DRF tokens present. Authentication has been configured in accounts directory for the API and on the App.js file for the client directory.
 
 ## Backend Implementation
 
@@ -28,3 +28,6 @@ Knox views are imported in the `accounts/urls.py` file. We follow the knox url p
 ```
 
 Note that the primary resource **must** include `'knox.urls'` to register it as the authentication path. Knox also includes a default view that has built in logout functionality. This `LogoutView` only accepts a POST request with an empty body, effectively removing the web token.
+
+#### Views
+
