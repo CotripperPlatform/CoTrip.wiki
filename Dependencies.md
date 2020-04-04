@@ -1,7 +1,7 @@
 # Prerequisites
    The following programs and packages are required to get the project up and running.
-   For easier readability this documentation will be separated by System and Client 
-   respectively. You can follow each item to the installation instructions.
+   For easier readability this documentation will be listed.
+   You can follow each item to the installation instructions.
 
 
 ***
