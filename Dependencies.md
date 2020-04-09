@@ -16,3 +16,6 @@
   * [Django Cors Headers](https://pypi.org/project/django-cors-headers/)
   * [PostgreSQL](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads)
 
+***
+
+To access our file uploading system on your local project, you'll need access to our local environment variables. This will need to be set up as a `.env` file, saved in the `api` directory. If you're a student at GA working on this project, ask your instructor for it! For other contributors, please reach out to our admins.
