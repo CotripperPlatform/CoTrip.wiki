@@ -15,3 +15,4 @@ likes
 author
 ```
 ***
+[Models and Relations - Trip](https://github.com/CotripperPlatform/CoTrip/wiki/Models-and-Relations---Trip/)
