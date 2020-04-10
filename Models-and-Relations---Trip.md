@@ -38,3 +38,4 @@ date
 time
 ```
 ***
+[Models and Relations - Forum](https://github.com/CotripperPlatform/CoTrip/wiki/Models-and-Relations---Forum)
