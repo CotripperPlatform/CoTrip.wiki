@@ -5,3 +5,5 @@ Please note that we have multiple branches on this Repo that allow us to work on
 Please read this wiki to understand the CSS standards for the project:
 
 [CSS Readme](https://github.com/CotripperPlatform/CoTrip/wiki/CSS-Readme-(Variables-and-BEM))
+
+[Dependencies](https://github.com/CotripperPlatform/CoTrip/wiki/Dependencies)
