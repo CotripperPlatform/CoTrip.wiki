@@ -1,6 +1,6 @@
 # Authentication System
 
-For the authentication system, we utilize the [Django-Rest-Knox](https://james1345.github.io/django-rest-knox/) library which works in tandem with the Django Rest Framework (DRF) library. Knox tokens allow a single user to be logged in on multiple devices, as it issues JWTs on a per client basis, whereas DRF tokens allow only a single token per user. Additionally, Knox tokens are stored in the database in an encrypted format, mitigating vulnerability issues that DRF tokens present. Authentication has been configured in accounts directory for the API and on the App.js file for the client directory.
+For the authentication system, we utilize the [Django-Rest-Knox](https://james1345.github.io/django-rest-knox/) library which works in tandem with the Django Rest Framework (DRF) library. Knox tokens allow a single user to be logged in on multiple devices, as it issues JWTs on a per client basis, whereas DRF tokens allow only a single token per user. Additionally, Knox tokens are stored in the database in an encrypted format, mitigating vulnerability issues that DRF tokens present. Authentication has been configured in accounts directory for the API and on the App.js file and services directory on the client side.
 
 ## Backend Implementation
 
@@ -95,3 +95,30 @@ This Manager borrows from Django's BaseUserManager class and is instantiated in 
 
 ## Frontend Implementation
 
+### Monitor Login Status
+
+Users can sign up, login and logout in the application, however, there is limited implementation of profile data associated with user at this time. These functions have been implemented in the `services/User.js` file in the client directory. At this time, we have utilized the Javascript `fetch()` API to make AJAX calls for authentication purposes.
+
+Whether or not a user is 'logged in' is determined by a state property in the `App.js` file, so that this property can be accessed across the entirety of the application:
+
+```Javascript
+
+this.state = {
+      logged_in:
+        localStorage.getItem("token") && localStorage.getItem("token") != undefined ? true : false,
+      email: "",
+      first_name: "",
+      image: ""
+    };
+
+```
+
+The client checks to see if the user is logged in after the application initially renders (`ComponentDidMount()`), and if they are (i.e. from a previous session), an AJAX request is sent to API with the current session's token as the header, to retrieve the user's information. If the token is still valid, the user information will be returned, otherwise (e.g. if the token expires), the user will be logged out. We hope to implement token refresh requests down the line.
+
+### Storing Tokens
+
+Currently, JWTs are stored in localStorage. This is not a long term solution, due to the vulnerability of XSS attacks. We hope to implement JWT storage with a more secure API (e.g. httpOnlyCookie) in memory down the line. More info [here](https://hasura.io/blog/best-practices-of-using-jwt-with-graphql/#jwt_security).
+
+### Registration
+
+The frontend implementation of registration occurs in the onboarding page. Once a user goes through the necessary steps (only the first page is mandatory) and submits register on the third page
